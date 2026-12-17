@@ -1,179 +1,92 @@
-import { Localized } from "@/lib/i18n";
+import type { Localized } from "@/lib/i18n";
 
-export type CredentialItem = {
+// DRAFT. Bio and credentials from the spec; confirm every line with Sanad.
+// The photo is a placeholder: use a real photo of Sanad, never an AI-generated portrait.
+
+export const about: Localized<{
+  meta: string;
+  eyebrow: string;
   title: string;
-  description: string;
-};
-
-export type AboutContent = {
-  hero: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-  };
-  bio: {
-    heading: string;
-    paragraphs: string[];
-  };
-  credentials: {
-    heading: string;
-    subheading: string;
-    items: CredentialItem[];
-  };
-  philosophy: {
-    eyebrow: string;
-    title: string;
-    body: string;
-    points: CredentialItem[];
-  };
-  cta: {
-    title: string;
-    subtitle: string;
-    label: string;
-  };
-};
-
-export const aboutContent: Localized<AboutContent> = {
+  lead: string;
+  founderEyebrow: string;
+  bio: string[];
+  quote: string;
+  credentialsTitle: string;
+  credentials: string[];
+  principlesTitle: string;
+  principles: { title: string; body: string }[];
+  independenceTitle: string;
+  independence: string;
+  photoAlt: string;
+}> = {
   en: {
-    hero: {
-      eyebrow: "About",
-      title: "An operator's vantage point, not a consultant's.",
-      subtitle:
-        "Crisp Yield Partners exists because most construction advisory is delivered by people who have never had to live with the consequences of the recommendations they write.",
-    },
-    bio: {
-      heading: "The Founder",
-      paragraphs: [
-        "Crisp Yield Partners was founded on the belief that construction capital advisory should be delivered by people who have actually operated inside the industry — not by generalist consultants applying a standard playbook to a sector they don't fully understand.",
-        "The founder's background spans senior operational and business development roles managing ready-mix concrete plants, followed by a transition into product management for construction materials at a multi-market level. That includes direct responsibility for issuing Environmental Product Declarations (EPDs), leading the launch of ECOPact low-carbon concrete, and authoring the large-pour method statements that site teams rely on when the stakes are highest.",
-        "That combination — plant-floor operating experience, product and market strategy, and the technical authorship of the documents clients now hire us to review — is the firm's core differentiator. When we audit a spec, a contractor, or an operating structure, we are reading it the way someone who has written and executed those documents reads it, not the way a generalist auditor reads it.",
-      ],
-    },
-    credentials: {
-      heading: "Credentials",
-      subheading: "Direct experience, not borrowed frameworks.",
-      items: [
-        {
-          title: "MBA",
-          description:
-            "Formal business and finance training that underpins the capital and commercial side of every engagement.",
-        },
-        {
-          title: "NRMCA Certified",
-          description:
-            "Certified through the National Ready Mixed Concrete Association, grounding our technical credibility in the materials side of construction.",
-        },
-        {
-          title: "EPD Issuance & ECOPact Launch",
-          description:
-            "Direct experience issuing Environmental Product Declarations and leading the go-to-market for ECOPact, a low-carbon concrete product line.",
-        },
-        {
-          title: "Author of Large-Pour Method Statements",
-          description:
-            "Wrote the technical method statements that govern how large, high-risk concrete pours are planned and executed on site.",
-        },
-      ],
-    },
-    philosophy: {
-      eyebrow: "Firm Philosophy",
-      title: "Why we don't bill by the hour.",
-      body:
-        "Hourly billing rewards time spent, not decisions improved — and it quietly invites scope to expand in ways that serve the advisor more than the client. We've seen how easily a well-intentioned oversight mandate can drift from a focused diagnostic into an open-ended, ever-expanding engagement that never quite resolves. We call this the Scope Bleed Trap, and it is the single biggest reason construction advisory earns its reputation for cost without conviction.",
-      points: [
-        {
-          title: "Fixed Scope, Fixed Fee",
-          description:
-            "Every engagement starts with a defined diagnostic and a defined fee, so the incentive is to resolve the question, not extend the clock.",
-        },
-        {
-          title: "Diagnostic Before Commitment",
-          description:
-            "We propose further work only when a Red Flag Audit shows it is genuinely warranted — never as a default next step.",
-        },
-        {
-          title: "Outcomes Over Hours",
-          description:
-            "Where our commercial model allows it, we tie fees to measurable outcomes — savings delivered, milestones hit — rather than hours logged.",
-        },
-      ],
-    },
-    cta: {
-      title: "Want to work with an operator, not a generalist?",
-      subtitle:
-        "Start with a Red Flag Audit — a fast, focused read on where your project or operation actually stands.",
-      label: "Request a Red Flag Audit",
-    },
+    meta: "Crisp Yield Partners is an independent construction capital advisory founded by Sanad Dmour, a civil engineer with plant and site experience in Jordan and the United States.",
+    eyebrow: "About",
+    title: "An adviser who has run the plants and the sites.",
+    lead: "Crisp Yield Partners helps owners, lenders and investors make better decisions about construction capital. Every engagement is led by the founder.",
+    founderEyebrow: "Founder",
+    bio: [
+      "Sanad Dmour is a civil engineer with an MBA and NRMCA certification. He spent about five years in ready-mix, latterly as business development and performance manager running two plants with more than 50 staff.",
+      "Before that he worked for three years as a construction project manager in Jordan and the United States. He has written method statements for large continuous pours, led the issue of Environmental Product Declarations and launched a lower-carbon concrete range.",
+      "He founded Crisp Yield Partners to give capital providers the view from the inside: what a project really needs, and where it is likely to go wrong.",
+    ],
+    quote: "I've run the plants and written the method statements. I read your project the way the people building it will.",
+    credentialsTitle: "Credentials",
+    credentials: [
+      "BSc Civil Engineering",
+      "MBA",
+      "NRMCA certified",
+      "About 5 years in ready-mix operations",
+      "Ran two plants with 50+ staff",
+      "3 years construction project management, Jordan and USA",
+      "EPD issuance and low-carbon concrete launch",
+      "Method statements for large continuous pours",
+    ],
+    principlesTitle: "How we work",
+    principles: [
+      { title: "Senior attention, every time", body: "The founder leads every engagement. No hand-off to juniors." },
+      { title: "Evidence over reports", body: "We check what is built, delivered and tested, not only what is written down." },
+      { title: "Plain answers", body: "Short reports with a clear recommendation, written for the people who decide." },
+      { title: "Fixed scopes", body: "We agree the question, the time and the fee before we start." },
+    ],
+    independenceTitle: "Independence",
+    independence:
+      "Crisp Yield Partners is not paid by any contractor or materials supplier for the advice it gives. The founder also works in the construction products industry; any engagement that touches a product he has worked on is declared to the client in writing before work starts. [Confirm final wording.]",
+    photoAlt: "Portrait of Sanad Dmour, founder of Crisp Yield Partners",
   },
   ar: {
-    hero: {
-      eyebrow: "من نحن",
-      title: "منظور ممارس ميداني، لا منظور استشاري.",
-      subtitle:
-        "تأسست كرِسپ ييلد بارتنرز لأن معظم الاستشارات الإنشائية يقدمها أشخاص لم يضطروا يومًا للعيش مع نتائج التوصيات التي يكتبونها.",
-    },
-    bio: {
-      heading: "المؤسِّس",
-      paragraphs: [
-        "تأسست كرِسپ ييلد بارتنرز على قناعة بأن استشارات رأس المال في قطاع الإنشاءات يجب أن يقدّمها أشخاص عملوا فعليًا داخل هذا القطاع — لا استشاريون عامون يطبّقون منهجية موحدة على قطاع لا يفهمونه بعمق.",
-        "تمتد خلفية المؤسِّس عبر أدوار تشغيلية عليا وأدوار في تطوير الأعمال في إدارة مصانع الخرسانة الجاهزة، تلتها مرحلة انتقال إلى إدارة المنتجات لمواد البناء على مستوى أسواق متعددة. ويشمل ذلك مسؤولية مباشرة عن إصدار بيانات المنتج البيئية (EPD)، وقيادة إطلاق منتج ECOPact للخرسانة منخفضة الكربون، وتأليف بيانات الطرق الفنية لعمليات الصب الكبرى التي تعتمد عليها فرق الموقع في أكثر اللحظات حساسية.",
-        "هذا المزيج — الخبرة التشغيلية الميدانية، واستراتيجية المنتج والسوق، والتأليف الفني للوثائق التي يستأجرنا العملاء الآن لمراجعتها — هو مصدر التمايز الأساسي للشركة. عندما ندقق مواصفة أو مقاولًا أو هيكلًا تشغيليًا، فإننا نقرأه بعين من كتب ونفّذ تلك الوثائق فعليًا، لا بعين مدقق عام.",
-      ],
-    },
-    credentials: {
-      heading: "المؤهلات",
-      subheading: "خبرة مباشرة، لا أطر عمل مستعارة.",
-      items: [
-        {
-          title: "ماجستير إدارة أعمال (MBA)",
-          description:
-            "تأهيل رسمي في إدارة الأعمال والتمويل يشكّل الأساس للجانب الرأسمالي والتجاري في كل تكليف.",
-        },
-        {
-          title: "شهادة معتمدة من NRMCA",
-          description:
-            "شهادة من الجمعية الوطنية الأمريكية للخرسانة الجاهزة، ترسّخ مصداقيتنا الفنية في جانب المواد من قطاع الإنشاءات.",
-        },
-        {
-          title: "إصدار بيانات EPD وإطلاق ECOPact",
-          description:
-            "خبرة مباشرة في إصدار بيانات المنتج البيئية وقيادة إطلاق ECOPact، وهو خط منتجات خرسانية منخفضة الكربون.",
-        },
-        {
-          title: "مؤلف بيانات طرق لعمليات صب كبرى",
-          description:
-            "كتب بيانات الطرق الفنية التي تحكم كيفية تخطيط وتنفيذ عمليات الصب الكبرى عالية المخاطر في الموقع.",
-        },
-      ],
-    },
-    philosophy: {
-      eyebrow: "فلسفة الشركة",
-      title: "لماذا لا نحتسب أتعابنا بالساعة.",
-      body:
-        "الاحتساب بالساعة يكافئ الوقت المستغرَق لا القرارات المحسَّنة — ويفتح المجال بصمت لتوسّع النطاق بما يخدم الاستشاري أكثر مما يخدم العميل. رأينا كيف يمكن لتكليف إشراف حسن النية أن ينزلق من تشخيص مركّز إلى مهمة مفتوحة النهاية تتوسع باستمرار دون أن تُحسم فعليًا. نسمي هذا 'فخ توسّع النطاق'، وهو السبب الأول وراء السمعة التي تحملها الاستشارات الإنشائية بأنها مكلفة دون قناعة حقيقية بجدواها.",
-      points: [
-        {
-          title: "نطاق ثابت، أتعاب ثابتة",
-          description:
-            "يبدأ كل تكليف بتشخيص محدد وأتعاب محددة، بحيث يكون الحافز هو حسم السؤال، لا إطالة الوقت.",
-        },
-        {
-          title: "التشخيص قبل الالتزام",
-          description:
-            "نقترح المزيد من العمل فقط عندما يُظهر تدقيق الرايات الحمراء أن ذلك مبرر فعليًا — لا كخطوة تالية تلقائية.",
-        },
-        {
-          title: "النتائج قبل الساعات",
-          description:
-            "حيثما يسمح نموذج أتعابنا بذلك، نربط الأتعاب بنتائج قابلة للقياس — وفورات محققة، نقاط تحقق مُنجَزة — لا بساعات مسجَّلة.",
-        },
-      ],
-    },
-    cta: {
-      title: "تريد العمل مع ممارس ميداني، لا استشاري عام؟",
-      subtitle:
-        "ابدأ بتدقيق الرايات الحمراء — قراءة سريعة ومركّزة لواقع مشروعك أو عملياتك الفعلي.",
-      label: "اطلب تدقيق الرايات الحمراء",
-    },
+    meta: "كرسب ييلد بارتنرز شركة استشارات مستقلة لرأس المال في قطاع الإنشاءات أسسها مهندس مدني يمتلك خبرة في المصانع والمواقع في الأردن والولايات المتحدة.",
+    eyebrow: "من نحن",
+    title: "مستشار أدار المصانع والمواقع بنفسه.",
+    lead: "تساعد كرسب ييلد بارتنرز الملاك والممولين والمستثمرين على اتخاذ قرارات أفضل بشأن رأس المال في الإنشاءات. يقود المؤسس كل تكليف بنفسه.",
+    founderEyebrow: "المؤسس",
+    bio: [
+      "[سند ضمور] مهندس مدني يحمل ماجستير في إدارة الأعمال وشهادة NRMCA. أمضى نحو خمس سنوات في قطاع الخرسانة الجاهزة، كان آخرها مديرًا لتطوير الأعمال والأداء يدير مصنعين بأكثر من 50 موظفًا.",
+      "وقبل ذلك عمل ثلاث سنوات مديرًا لمشاريع إنشاء في الأردن والولايات المتحدة. كتب بيانات طرق التنفيذ لصبّات كبيرة متواصلة، وقاد إصدار الإقرارات البيئية للمنتج، وأطلق مجموعة خرسانة أقل انبعاثًا للكربون.",
+      "أسس كرسب ييلد بارتنرز ليمنح مقدمي رأس المال رؤية من الداخل: ما الذي يحتاجه المشروع فعلًا، وأين يُرجّح أن يتعثر.",
+    ],
+    quote: "أدرت المصانع وكتبت بيانات طرق التنفيذ. أقرأ مشروعك كما سيقرؤه من سيبنونه.",
+    credentialsTitle: "المؤهلات",
+    credentials: [
+      "بكالوريوس هندسة مدنية",
+      "ماجستير إدارة الأعمال",
+      "شهادة NRMCA",
+      "نحو 5 سنوات في عمليات الخرسانة الجاهزة",
+      "إدارة مصنعين بأكثر من 50 موظفًا",
+      "3 سنوات في إدارة مشاريع الإنشاء في الأردن والولايات المتحدة",
+      "إصدار إقرارات بيئية وإطلاق خرسانة منخفضة الكربون",
+      "بيانات طرق تنفيذ لصبّات كبيرة متواصلة",
+    ],
+    principlesTitle: "كيف نعمل",
+    principles: [
+      { title: "اهتمام مباشر من الخبير", body: "يقود المؤسس كل تكليف بنفسه، دون تحويله إلى موظفين مبتدئين." },
+      { title: "الأدلة قبل التقارير", body: "نتحقق مما نُفّذ ووُرّد وفُحص، لا مما كُتب فقط." },
+      { title: "إجابات واضحة", body: "تقارير موجزة بتوصية واضحة، مكتوبة لمن يتخذون القرار." },
+      { title: "نطاقات ثابتة", body: "نتفق على السؤال والمدة والأتعاب قبل أن نبدأ." },
+    ],
+    independenceTitle: "الاستقلالية",
+    independence:
+      "لا تتقاضى كرسب ييلد بارتنرز أي مقابل من مقاول أو مورد مواد عن المشورة التي تقدمها. يعمل المؤسس أيضًا في قطاع مواد البناء، ويُفصح للعميل كتابيًا قبل بدء العمل عن أي تكليف يتعلق بمنتج عمل عليه. [يُؤكَّد النص النهائي.]",
+    photoAlt: "صورة المؤسس، كرسب ييلد بارتنرز",
   },
 };

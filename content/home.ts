@@ -1,219 +1,84 @@
-import { Localized } from "@/lib/i18n";
+import type { Localized } from "@/lib/i18n";
 
-export type Vertical = {
-  tag: string;
-  title: string;
-  description: string;
-  href: string;
-  linkLabel: string;
-};
+// DRAFT home page copy. Arabic needs a native review.
 
-export type HomeContent = {
-  hero: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    ctaPrimary: string;
-    ctaSecondary: string;
-  };
-  verticalsHeading: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-  };
-  verticals: Vertical[];
-  howWeWork: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    steps: { title: string; description: string }[];
-    disclaimer: string;
-  };
-  founder: {
-    eyebrow: string;
-    title: string;
-    body: string;
-    credentials: string[];
-    cta: string;
-  };
-  finalCta: {
-    title: string;
-    subtitle: string;
-    cta: string;
-  };
-};
-
-export const homeContent: Localized<HomeContent> = {
+export const home: Localized<{
+  meta: string;
+  hero: { eyebrow: string; title: string; lead: string; primary: string; secondary: string; alt: string };
+  expertise: { eyebrow: string; title: string; more: string };
+  audit: { eyebrow: string; title: string; body: string; cta: string; sample: string };
+  perspectives: { eyebrow: string; title: string; items: { title: string; body: string }[] };
+  founder: { eyebrow: string; cta: string };
+  closing: { title: string; body: string; cta: string; secondary: string };
+}> = {
   en: {
+    meta: "Independent construction capital advisory in Jordan and the GCC: technical due diligence, feasibility and operations turnarounds, led by Sanad Dmour.",
     hero: {
-      eyebrow: "Construction Capital Advisory",
-      title: "We mitigate capital risk and maximize operational yield in construction.",
-      subtitle:
-        "Crisp Yield Partners advises asset owners, investors, and industrial suppliers on the decisions that determine whether a construction project protects capital — or bleeds it. We sell decision quality and execution assurance, not engineering hours.",
-      ctaPrimary: "Request a Red Flag Audit",
-      ctaSecondary: "Explore our verticals",
+      eyebrow: "Construction capital advisory · Jordan and the GCC",
+      title: "Protect the capital you put into construction.",
+      lead: "Independent technical due diligence, feasibility and operations advice from someone who has run the plants and the sites.",
+      primary: "Book a Red Flag Audit",
+      secondary: "Explore our expertise",
+      alt: "Concrete structure at dusk with engineers reviewing plans",
     },
-    verticalsHeading: {
-      eyebrow: "What We Do",
-      title: "Three disciplines, one mandate: protect the capital.",
-      subtitle:
-        "Every engagement traces back to the same question — is this asset, project, or operation performing to the standard the capital behind it deserves?",
+    expertise: { eyebrow: "Expertise", title: "Where we help", more: "Learn more" },
+    audit: {
+      eyebrow: "Start here",
+      title: "Know what is wrong in [5] working days.",
+      body: "The Red Flag Audit is a fixed-fee review of one project, plant or investment. You get the top risks, what they could cost and what to do first, from JOD [price].",
+      cta: "See how it works",
+      sample: "Request a sample report",
     },
-    verticals: [
-      {
-        tag: "01",
-        title: "Capital & Feasibility",
-        description:
-          "Financial modeling, CAPEX/OPEX structuring, and market gap analysis for investors and family offices evaluating construction assets before capital is committed.",
-        href: "/capital-feasibility",
-        linkLabel: "View the vertical",
-      },
-      {
-        tag: "02",
-        title: "Technical Due Diligence",
-        description:
-          "Blueprint and spec review, value engineering, and contractor auditing for developers and owners who need an independent, technically fluent second opinion.",
-        href: "/technical-due-diligence",
-        linkLabel: "View the vertical",
-      },
-      {
-        tag: "03",
-        title: "Corporate Operations",
-        description:
-          "Org structure design, business development roadmaps, and heavy-materials turnarounds for contractors and suppliers under operational or margin pressure.",
-        href: "/corporate-operations",
-        linkLabel: "View the vertical",
-      },
-    ],
-    howWeWork: {
-      eyebrow: "How We Work",
-      title: "It starts with a fast, focused diagnostic — not a proposal deck.",
-      subtitle:
-        "Most advisory relationships begin with a Red Flag Audit: a rapid, tightly scoped review of an existing project plan or operational structure. It tells you, in days rather than months, where the capital or margin exposure actually sits.",
-      steps: [
-        {
-          title: "1. Red Flag Audit",
-          description:
-            "A focused 48–72 hour review of your project plan, spec set, or operating structure, surfacing the risks and gaps that matter most.",
-        },
-        {
-          title: "2. Findings Briefing",
-          description:
-            "A direct, plain-language readout of what we found — no filler, no generic frameworks — so you can decide what to do with it.",
-        },
-        {
-          title: "3. Engagement (if warranted)",
-          description:
-            "Where the findings justify it, we scope a fixed-fee study, a retainer, or an operational mandate suited to what the situation actually needs.",
-        },
+    perspectives: {
+      eyebrow: "Our perspective",
+      title: "What we believe about construction capital",
+      items: [
+        { title: "Most overruns are visible early.", body: "The signs show up in delivery tickets, test results and site progress months before they show up in the budget." },
+        { title: "Feasibility is an operations question.", body: "A model is only as good as its assumptions about utilisation, input costs and productivity." },
+        { title: "Lower carbon can cost less.", body: "Planned early, lower-carbon mixes can meet the spec and the budget. Planned late, they cost time." },
       ],
-      disclaimer:
-        "We only propose further work where the audit shows it is warranted — the diagnostic is never a sales script.",
     },
-    founder: {
-      eyebrow: "Who's Behind It",
-      title: "Built by an operator, not a consulting franchise.",
-      body:
-        "Crisp Yield Partners is led by a founder with direct, hands-on experience running ready-mix plants, launching low-carbon concrete products, and authoring the technical method statements that large pours depend on. That is the vantage point behind every audit and every recommendation.",
-      credentials: [
-        "MBA",
-        "NRMCA Certified",
-        "EPD Issuance & ECOPact Launch Experience",
-        "Author of Large-Pour Method Statements",
-      ],
-      cta: "Read the full story",
-    },
-    finalCta: {
-      title: "Not sure where your capital exposure sits?",
-      subtitle:
-        "A Red Flag Audit is the fastest way to find out — a focused, 48–72 hour diagnostic of an existing project or operation.",
-      cta: "Request a Red Flag Audit",
+    founder: { eyebrow: "Founder", cta: "About Sanad" },
+    closing: {
+      title: "Weighing up a construction decision?",
+      body: "Tell us about the project. We reply within [two] working days, and the first conversation is free.",
+      cta: "Contact us",
+      secondary: "Book a Red Flag Audit",
     },
   },
   ar: {
+    meta: "استشارات مستقلة لرأس المال في قطاع الإنشاءات في الأردن ودول الخليج: العناية الفنية الواجبة ودراسات الجدوى وإعادة هيكلة العمليات.",
     hero: {
-      eyebrow: "استشارات رأس المال في قطاع الإنشاءات",
-      title: "نعمل على تخفيف مخاطر رأس المال وتعظيم العائد التشغيلي في قطاع الإنشاءات.",
-      subtitle:
-        "تقدّم كرِسپ ييلد بارتنرز استشارات لملاك الأصول والمستثمرين والموردين الصناعيين حول القرارات التي تحدد ما إذا كان المشروع الإنشائي سيحمي رأس المال أم يستنزفه. نحن نقدّم جودة القرار وضمان التنفيذ، لا ساعات هندسية.",
-      ctaPrimary: "اطلب تدقيق الرايات الحمراء",
-      ctaSecondary: "استكشف خدماتنا",
+      eyebrow: "استشارات رأس المال في الإنشاءات · الأردن ودول الخليج",
+      title: "احمِ رأس المال الذي تضعه في الإنشاءات.",
+      lead: "عناية فنية واجبة ودراسات جدوى ومشورة تشغيلية مستقلة ممن أدار المصانع والمواقع بنفسه.",
+      primary: "احجز تدقيق الإشارات الحمراء",
+      secondary: "استكشف خبراتنا",
+      alt: "منشأ خرساني عند الغروب ومهندسون يراجعون المخططات",
     },
-    verticalsHeading: {
-      eyebrow: "ماذا نقدّم",
-      title: "ثلاثة تخصصات، مهمة واحدة: حماية رأس المال.",
-      subtitle:
-        "كل مشروع استشاري يعود إلى السؤال ذاته: هل يحقق هذا الأصل أو المشروع أو التشغيل المستوى الذي يستحقه رأس المال القائم عليه؟",
+    expertise: { eyebrow: "الخبرات", title: "أين نساعد", more: "اعرف المزيد" },
+    audit: {
+      eyebrow: "ابدأ من هنا",
+      title: "اعرف موضع الخلل خلال [5] أيام عمل.",
+      body: "تدقيق الإشارات الحمراء مراجعة بأتعاب ثابتة لمشروع أو مصنع أو استثمار واحد. تحصل على أهم المخاطر وكلفتها المحتملة وما يجب فعله أولًا، بدءًا من [السعر] دينار أردني.",
+      cta: "تعرّف على آلية العمل",
+      sample: "اطلب نموذج تقرير",
     },
-    verticals: [
-      {
-        tag: "01",
-        title: "التمويل ودراسات الجدوى",
-        description:
-          "نمذجة مالية، وهيكلة للنفقات الرأسمالية والتشغيلية، وتحليل لفجوات السوق، موجهة للمستثمرين والمكاتب العائلية قبل الالتزام برأس المال.",
-        href: "/capital-feasibility",
-        linkLabel: "عرض التفاصيل",
-      },
-      {
-        tag: "02",
-        title: "العناية التقنية الواجبة",
-        description:
-          "مراجعة للمخططات والمواصفات، وهندسة قيمة، وتدقيق للمقاولين، لصالح المطورين والملاك الذين يحتاجون رأيًا فنيًا مستقلًا وموثوقًا.",
-        href: "/technical-due-diligence",
-        linkLabel: "عرض التفاصيل",
-      },
-      {
-        tag: "03",
-        title: "العمليات المؤسسية",
-        description:
-          "تصميم الهيكل التنظيمي، وخرائط طريق لتطوير الأعمال، وإعادة هيكلة عمليات المواد الثقيلة، للمقاولين والموردين تحت ضغط تشغيلي أو ضغط على الهوامش.",
-        href: "/corporate-operations",
-        linkLabel: "عرض التفاصيل",
-      },
-    ],
-    howWeWork: {
-      eyebrow: "منهجية العمل",
-      title: "نبدأ بتشخيص سريع ومركّز — لا بعرض تقديمي.",
-      subtitle:
-        "تبدأ معظم علاقاتنا الاستشارية بتدقيق الرايات الحمراء: مراجعة سريعة ومحددة النطاق لخطة مشروع قائمة أو هيكل تشغيلي قائم، توضح خلال أيام لا أشهر أين يكمن التعرض الفعلي لرأس المال أو الهامش.",
-      steps: [
-        {
-          title: "١. تدقيق الرايات الحمراء",
-          description:
-            "مراجعة مركّزة تستغرق ٤٨–٧٢ ساعة لخطة مشروعك أو مجموعة المواصفات أو الهيكل التشغيلي، تكشف أهم المخاطر والثغرات.",
-        },
-        {
-          title: "٢. جلسة عرض النتائج",
-          description:
-            "عرض مباشر وواضح لما توصلنا إليه — دون حشو أو أطر عامة — لتقرر بنفسك الخطوة التالية.",
-        },
-        {
-          title: "٣. التكليف (إن استدعى الأمر)",
-          description:
-            "عندما تبرر النتائج ذلك، نحدد نطاق دراسة بأتعاب ثابتة، أو تعاقد شهري، أو تكليف تشغيلي يناسب طبيعة الحالة فعليًا.",
-        },
+    perspectives: {
+      eyebrow: "رؤيتنا",
+      title: "ما نؤمن به بشأن رأس المال في الإنشاءات",
+      items: [
+        { title: "معظم التجاوزات تظهر مبكرًا.", body: "تظهر العلامات في تذاكر التوريد ونتائج الفحوصات وإنجاز الموقع قبل أشهر من ظهورها في الموازنة." },
+        { title: "الجدوى سؤال تشغيلي.", body: "النموذج جيد بقدر جودة افتراضاته حول نسبة التشغيل وكلفة المدخلات والإنتاجية." },
+        { title: "الكربون الأقل قد يكلف أقل.", body: "إن خُطط لها مبكرًا، تلبي الخلطات الأقل كربونًا المواصفات والموازنة. وإن تأخر التخطيط، كلفت وقتًا." },
       ],
-      disclaimer:
-        "لا نقترح أي عمل إضافي إلا إذا أظهر التدقيق أن ذلك مبرر — فالتشخيص ليس أداة بيع أبدًا.",
     },
-    founder: {
-      eyebrow: "من خلف الشركة",
-      title: "بُنيت على يد ممارس ميداني، لا امتياز استشاري.",
-      body:
-        "تقودها مؤسِّس ذو خبرة مباشرة وميدانية في إدارة مصانع الخرسانة الجاهزة، وإطلاق منتجات خرسانية منخفضة الكربون، وكتابة بيانات الطرق الفنية التي تعتمد عليها عمليات الصب الكبرى. هذا هو المنظور الذي يقف خلف كل تدقيق وكل توصية.",
-      credentials: [
-        "ماجستير إدارة أعمال (MBA)",
-        "شهادة معتمدة من NRMCA",
-        "خبرة في إصدار بيانات EPD وإطلاق منتج ECOPact",
-        "مؤلف بيانات طرق لعمليات صب كبرى",
-      ],
-      cta: "اقرأ القصة كاملة",
-    },
-    finalCta: {
-      title: "لست متأكدًا أين يكمن التعرض في رأس مالك؟",
-      subtitle:
-        "تدقيق الرايات الحمراء هو أسرع طريقة لمعرفة ذلك — تشخيص مركّز يستغرق ٤٨–٧٢ ساعة لمشروع أو عملية قائمة.",
-      cta: "اطلب تدقيق الرايات الحمراء",
+    founder: { eyebrow: "المؤسس", cta: "تعرّف على المؤسس" },
+    closing: {
+      title: "تدرس قرارًا في الإنشاءات؟",
+      body: "أخبرنا عن المشروع. نرد خلال [يومي] عمل، والمحادثة الأولى مجانية.",
+      cta: "تواصل معنا",
+      secondary: "احجز تدقيق الإشارات الحمراء",
     },
   },
 };

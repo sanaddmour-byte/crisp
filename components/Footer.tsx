@@ -1,67 +1,47 @@
-"use client";
-
 import Link from "next/link";
-import { useLanguage } from "@/lib/LanguageContext";
-import { brand, footerContent, navLinks } from "@/content/nav";
-import LanguageToggle from "./LanguageToggle";
+import { href, type Locale } from "@/lib/i18n";
+import { brand, footer, nav, site } from "@/lib/site";
 
-export default function Footer() {
-  const { locale } = useLanguage();
-  const f = footerContent[locale];
-  const b = brand[locale];
-  const links = navLinks[locale];
-
+export default function Footer({ locale }: { locale: Locale }) {
+  const t = footer[locale];
+  const n = nav[locale];
+  const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-cream/10 bg-charcoal">
-      <div className="container-max section-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="sm:col-span-2 lg:col-span-2">
-          <div className="text-lg font-bold text-cream">{b.name}</div>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-cream/60">
-            {f.blurb}
+    <footer className="bg-ink text-paper/80">
+      <div className="container-site grid gap-10 py-14 md:grid-cols-4">
+        <div className="md:col-span-2">
+          <p className="font-display text-2xl text-paper">{brand[locale].name}</p>
+          <p className="mt-3 max-w-md text-sm leading-relaxed">{t.blurb}</p>
+          <p className="mt-6 text-sm">
+            <a href={`mailto:${site.email}`} className="hover:text-paper">{site.email}</a>
+            <br />
+            <span dir="ltr">{site.phone}</span>
           </p>
         </div>
-
         <div>
-          <div className="text-xs font-semibold uppercase tracking-[0.14em] text-cream/45">
-            {f.navHeading}
-          </div>
-          <ul className="mt-4 flex flex-col gap-3">
-            {links.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="text-sm text-cream/75 transition-colors hover:text-amber"
-                >
-                  {link.label}
-                </Link>
-              </li>
+          <p className="eyebrow mb-4 text-paper/60">{n.expertise.label}</p>
+          <ul className="space-y-2 text-sm">
+            {n.expertise.items.map((i) => (
+              <li key={i.path}><Link href={href(locale, i.path)} className="hover:text-paper">{i.label}</Link></li>
             ))}
           </ul>
         </div>
-
         <div>
-          <div className="text-xs font-semibold uppercase tracking-[0.14em] text-cream/45">
-            {f.contactHeading}
-          </div>
-          <ul className="mt-4 flex flex-col gap-3 text-sm text-cream/75">
-            <li>
-              {f.email}{" "}
-              <span className="text-cream/35">{f.placeholderNote}</span>
-            </li>
-            <li>
-              {f.phone}{" "}
-              <span className="text-cream/35">{f.placeholderNote}</span>
-            </li>
+          <ul className="space-y-2 text-sm">
+            {n.links.map((i) => (
+              <li key={i.path}><Link href={href(locale, i.path)} className="hover:text-paper">{i.label}</Link></li>
+            ))}
+            <li><Link href={href(locale, "/legal/privacy")} className="hover:text-paper">{t.privacy}</Link></li>
+            <li><Link href={href(locale, "/legal/terms")} className="hover:text-paper">{t.terms}</Link></li>
           </ul>
-          <div className="mt-6">
-            <LanguageToggle />
-          </div>
         </div>
       </div>
-
-      <div className="border-t border-cream/10">
-        <div className="container-max section-x flex flex-col gap-2 py-6 text-xs text-cream/45 sm:flex-row sm:items-center sm:justify-between">
-          <span>{f.rights}</span>
+      <div className="border-t border-paper/15">
+        <div className="container-site space-y-3 py-6 text-xs leading-relaxed text-paper/60">
+          <p>{t.independence}</p>
+          <p>
+            © {year} {site.legalName}. {site.registration}. {site.address}. {t.rights}
+          </p>
         </div>
       </div>
     </footer>

@@ -1,97 +1,74 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useLanguage } from "@/lib/LanguageContext";
-import { brand, headerCta, navLinks } from "@/content/nav";
-import LanguageToggle from "./LanguageToggle";
-import CTAButton from "./CTAButton";
+import { href, type Locale } from "@/lib/i18n";
+import { brand, nav, site } from "@/lib/site";
+import LangSwitch from "./LangSwitch";
+import MobileMenu from "./MobileMenu";
 
-export default function Header() {
-  const { locale } = useLanguage();
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  const links = navLinks[locale];
-  const b = brand[locale];
-
+export default function Header({ locale }: { locale: Locale }) {
+  const t = nav[locale];
   return (
-    <header className="sticky top-0 z-50 border-b border-cream/10 bg-charcoal/95 backdrop-blur">
-      <div className="container-max section-x flex h-20 items-center justify-between">
-        <Link href="/" className="flex flex-col leading-tight" onClick={() => setOpen(false)}>
-          <span className="text-lg font-bold tracking-tight text-cream sm:text-xl">
-            {b.name}
-          </span>
-          <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-amber sm:text-xs">
-            {b.tagline}
-          </span>
+    <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-2 focus:z-50 focus:bg-paper focus:px-3 focus:py-2">
+        {t.skip}
+      </a>
+      {/* Utility bar */}
+      <div className="hidden border-b border-line text-xs text-ink/70 sm:block">
+        <div className="container-site flex h-9 items-center justify-end gap-5">
+          <LangSwitch locale={locale} label={t.language} />
+          {site.linkedin && (
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+              LinkedIn
+            </a>
+          )}
+        </div>
+      </div>
+      {/* Main bar */}
+      <div className="container-site relative flex h-16 items-center justify-between gap-6">
+        <Link href={href(locale)} className="font-display text-xl tracking-tight">
+          {brand[locale].name}
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex">
-          {links.map((link) => {
-            const active = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-amber ${
-                  active ? "text-amber" : "text-cream/85"
-                }`}
-              >
-                {link.label}
+        <nav aria-label="Main" className="hidden items-center gap-7 text-sm font-medium lg:flex">
+          <div className="mega relative">
+            <Link href={href(locale, "/expertise")} className="inline-flex h-16 items-center hover:text-accent" aria-haspopup="true">
+              {t.expertise.label}
+            </Link>
+            <div className="mega-panel invisible absolute start-0 top-full w-[36rem] -translate-y-1 border border-line bg-paper p-6 opacity-0 shadow-xl transition">
+              <ul className="grid grid-cols-2 gap-5">
+                {t.expertise.items.map((item) => (
+                  <li key={item.path}>
+                    <Link href={href(locale, item.path)} className="group block">
+                      <span className="block font-semibold group-hover:text-accent">{item.label}</span>
+                      <span className="mt-1 block text-sm font-normal text-ink/70">{item.description}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href={href(locale, "/expertise")} className="link-arrow mt-5 text-sm">
+                {t.expertise.all}
               </Link>
-            );
-          })}
-        </nav>
-
-        <div className="hidden items-center gap-4 lg:flex">
-          <LanguageToggle />
-          <CTAButton href="/contact" className="!px-5 !py-2.5 !text-sm">
-            {headerCta[locale]}
-          </CTAButton>
-        </div>
-
-        <button
-          type="button"
-          className="flex items-center gap-2 rounded-full border border-cream/25 px-3 py-2 lg:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          <span className="sr-only">Menu</span>
-          <div className="flex flex-col gap-1">
-            <span className="h-0.5 w-5 bg-cream" />
-            <span className="h-0.5 w-5 bg-cream" />
-            <span className="h-0.5 w-5 bg-cream" />
-          </div>
-        </button>
-      </div>
-
-      {open && (
-        <div className="border-t border-cream/10 bg-charcoal lg:hidden">
-          <div className="container-max section-x flex flex-col gap-5 py-6">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className={`text-base font-medium ${
-                  pathname === link.href ? "text-amber" : "text-cream/85"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="flex items-center justify-between pt-2">
-              <LanguageToggle />
-              <CTAButton href="/contact" className="!px-5 !py-2.5 !text-sm">
-                {headerCta[locale]}
-              </CTAButton>
             </div>
           </div>
+          {t.links.map((item) => (
+            <Link key={item.path} href={href(locale, item.path)} className="hover:text-accent">
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <Link
+            href={href(locale, "/contact")}
+            className="hidden rounded bg-accent px-4 py-2 text-sm font-semibold text-paper hover:bg-[#c94c09] md:inline-flex"
+          >
+            {t.cta}
+          </Link>
+          <div className="sm:hidden text-sm">
+            <LangSwitch locale={locale} label={t.language} />
+          </div>
+          <MobileMenu locale={locale} />
         </div>
-      )}
+      </div>
     </header>
   );
 }
