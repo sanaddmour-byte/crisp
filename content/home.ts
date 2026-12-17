@@ -19,7 +19,7 @@ export const home: Localized<{
       lead: "Independent technical due diligence, feasibility and operations advice from someone who has run the plants and the sites.",
       primary: "Book a Red Flag Audit",
       secondary: "Explore our expertise",
-      alt: "Concrete structure at dusk with engineers reviewing plans",
+      alt: "Concrete frame under construction at sunrise, with cranes and a city skyline behind",
     },
     expertise: { eyebrow: "Expertise", title: "Where we help", more: "Learn more" },
     audit: {
@@ -54,7 +54,7 @@ export const home: Localized<{
       lead: "عناية فنية واجبة ودراسات جدوى ومشورة تشغيلية مستقلة ممن أدار المصانع والمواقع بنفسه.",
       primary: "احجز تدقيق الإشارات الحمراء",
       secondary: "استكشف خبراتنا",
-      alt: "منشأ خرساني عند الغروب ومهندسون يراجعون المخططات",
+      alt: "هيكل خرساني قيد الإنشاء عند الشروق، مع رافعات وأفق مدينة في الخلفية",
     },
     expertise: { eyebrow: "الخبرات", title: "أين نساعد", more: "اعرف المزيد" },
     audit: {
